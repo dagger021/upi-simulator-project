@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: upi-simulator
+
+  config:
+    import: optional:file:../.env[.properties]
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/upi_simulator
+    username: user
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: 900000 # 15 minutes (in ms)

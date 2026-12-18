@@ -1,0 +1,20 @@
+services:
+  upi-sim-postgres:
+    image: postgres:16
+    container_name: upi-sim-postgres
+    environment:
+      POSTGRES_DB: upi_simulator
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    env_file:
+      - upi-simulator/.env
+
+volumes:
+  postgres_data:
